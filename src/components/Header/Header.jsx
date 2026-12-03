@@ -7,7 +7,7 @@ import heart from '../../assets/heart.svg';
 import cart from '../../assets/cart.svg';
 import "./Header.css";
 
-function Header() {
+function Header({ setCurrentPage }) {
     return (
         <header className="header">
             <div className="left-side">
@@ -53,7 +53,7 @@ function Header() {
                     <img src={heart} alt=""/>
                     <div className="counter">1</div>
                 </div>
-                <div className="header-icon">
+                <div className="header-icon" onClick={() => setCurrentPage("cart")}>
                     <img src={cart} alt=""/>
                     <div className="counter">2</div>
                 </div>
