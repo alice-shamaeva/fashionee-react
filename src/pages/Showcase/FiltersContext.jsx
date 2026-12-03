@@ -1,5 +1,5 @@
-import {createContext} from "react";
+import { createContext } from "react";
 
-const FiltersContext = createContext(null)
+const FiltersContext = createContext(null);
 
 export default FiltersContext;

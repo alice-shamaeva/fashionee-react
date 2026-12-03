@@ -1,6 +1,12 @@
-import heart from '../../../../assets/heart.svg';
+import heart from "../../../../assets/heart.svg";
+import heartActive from "../../../../assets/heart-active.svg";
+import { useContext } from "react";
+import FavoritesContext from "../../../../context/FavoritesContext.jsx";
 
 function ProductCard({ product }) {
+    const { favorites, toggleFavorite } = useContext(FavoritesContext);
+    const isFavorite = favorites.includes(product.id);
+
     return (
         <div className="product">
             <div className="photo">
@@ -14,8 +20,8 @@ function ProductCard({ product }) {
                             New
                         </div>}
                     </div>
-                    <div className="favorites">
-                        <img src={heart} alt="Heart Icon"/>
+                    <div className="favorites" onClick={() => toggleFavorite(product.id)}>
+                        <img src={isFavorite ? heartActive : heart} alt="Heart Icon"/>
                     </div>
                 </div>
             </div>

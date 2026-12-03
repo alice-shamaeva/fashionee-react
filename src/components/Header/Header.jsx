@@ -1,13 +1,17 @@
-import logo from '../../assets/logo.svg';
-import arrow from '../../assets/arrow.svg';
-import arrowPink from '../../assets/arrow-pink.svg';
-import search from '../../assets/search.svg';
-import user from '../../assets/user.svg';
-import heart from '../../assets/heart.svg';
-import cart from '../../assets/cart.svg';
+import logo from "../../assets/logo.svg";
+import arrow from "../../assets/arrow.svg";
+import arrowPink from "../../assets/arrow-pink.svg";
+import search from "../../assets/search.svg";
+import user from "../../assets/user.svg";
+import heart from "../../assets/heart.svg";
+import cart from "../../assets/cart.svg";
 import "./Header.css";
+import {useContext} from "react";
+import FavoritesContext from "../../context/FavoritesContext.jsx";
 
 function Header({ setCurrentPage }) {
+    const { favorites } = useContext(FavoritesContext);
+
     return (
         <header className="header">
             <div className="left-side">
@@ -51,7 +55,7 @@ function Header({ setCurrentPage }) {
                 </div>
                 <div className="header-icon">
                     <img src={heart} alt=""/>
-                    <div className="counter">1</div>
+                    <div className="counter">{favorites.length}</div>
                 </div>
                 <div className="header-icon" onClick={() => setCurrentPage("cart")}>
                     <img src={cart} alt=""/>
