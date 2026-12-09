@@ -1,8 +1,17 @@
 import CartContext from "./CartContext.jsx";
-import {useState} from "react";
+import { useEffect, useState } from "react";
 
 function CartProvider({ children }) {
-    const [cart, setCart] = useState([]);
+    const [cart, setCart] = useState(() => {
+        const data = localStorage.getItem("cart");
+        if (data) {
+            return JSON.parse(data);
+        } else return [];
+    });
+
+    useEffect(() => {
+        localStorage.setItem("cart", JSON.stringify(cart));
+    }, [cart]);
 
     const addToCart = (id) => {
         setCart((prevState) => {
