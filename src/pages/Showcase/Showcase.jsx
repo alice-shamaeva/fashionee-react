@@ -52,10 +52,14 @@ function Showcase() {
 
     const sortedProducts = [...filteredProducts];
 
-    if (sortOrder === "ASC") {
+    if (sortOrder === "PRICE_ASC") {
         sortedProducts.sort((productA, productB) => productA.price - productB.price);
-    } else if (sortOrder === "DESC") {
+    } else if (sortOrder === "PRICE_DESC") {
         sortedProducts.sort((productA, productB) => productB.price - productA.price);
+    } else if (sortOrder === "NAME_ASC") {
+        sortedProducts.sort((productA, productB) => productA.name.localeCompare(productB.name));
+    } else if (sortOrder === "NAME_DESC") {
+        sortedProducts.sort((productA, productB) => productB.name.localeCompare(productA.name));
     }
 
     const productsCount = filteredProducts.length;
