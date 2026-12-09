@@ -4,13 +4,17 @@ import arrowPink from "../../assets/arrow-pink.svg";
 import search from "../../assets/search.svg";
 import user from "../../assets/user.svg";
 import heart from "../../assets/heart.svg";
-import cart from "../../assets/cart.svg";
+import cartIcon from "../../assets/cart.svg";
 import "./Header.css";
 import {useContext} from "react";
 import FavoritesContext from "../../context/FavoritesContext.jsx";
+import CartContext from "../../context/CartContext.jsx";
 
 function Header({ setCurrentPage }) {
     const { favorites } = useContext(FavoritesContext);
+    const { cart } = useContext(CartContext);
+
+    const cartCount = cart.reduce((acc, current) => acc + current.quantity, 0);
 
     return (
         <header className="header">
@@ -58,8 +62,8 @@ function Header({ setCurrentPage }) {
                     <div className="counter">{favorites.length}</div>
                 </div>
                 <div className="header-icon" onClick={() => setCurrentPage("cart")}>
-                    <img src={cart} alt=""/>
-                    <div className="counter">2</div>
+                    <img src={cartIcon} alt=""/>
+                    <div className="counter">{cartCount}</div>
                 </div>
             </div>
         </header>

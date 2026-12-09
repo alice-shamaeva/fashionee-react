@@ -1,7 +1,10 @@
-import Button from '../../../../components/Button/Button.jsx';
-import buttonArrow from '../../../../assets/button-arrow.svg';
+import Button from "../../../../components/Button/Button.jsx";
+import buttonArrow from "../../../../assets/button-arrow.svg";
+import { useState } from "react";
 
-function PromoCode() {
+function PromoCode({ applyPromoCode }) {
+    const [promoCode, setPromoCode] = useState("");
+
     return (
         <div className="promo-code-wrapper">
             <div className="info">
@@ -11,8 +14,8 @@ function PromoCode() {
                 </div>
             </div>
             <div className="promo-code">
-                <input type="text" name="promo-code" className="input" placeholder="Enter promo code"/>
-                <Button>
+                <input type="text" name="promo-code" className="input" placeholder="Enter promo code" value={promoCode} onChange={(event) => setPromoCode(event.target.value)}/>
+                <Button onClick={() => applyPromoCode(promoCode)}>
                     <img src={buttonArrow} alt="Apply promo code"/>
                 </Button>
             </div>
