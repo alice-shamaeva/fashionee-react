@@ -1,13 +1,8 @@
-import {useEffect, useState} from "react";
-import FavoritesContext from "./FavoritesContext.jsx";
+ import FavoritesContext from "./FavoritesContext.jsx";
+import useLocalStorage from "../hooks/useLocalStorage.jsx";
 
 function FavoritesProvider({ children }) {
-    const [favorites, setFavorites] = useState(() => {
-        const data = localStorage.getItem("favorites");
-        if (data) {
-            return JSON.parse(data);
-        } else return [];
-    });
+    const [favorites, setFavorites] = useLocalStorage("favorites", []);
 
     const toggleFavorite = (id) => {
         setFavorites((prevState) => {
@@ -18,10 +13,6 @@ function FavoritesProvider({ children }) {
 
         })
     }
-
-    useEffect(() => {
-        localStorage.setItem("favorites", JSON.stringify(favorites));
-    }, [favorites]);
 
     return (
         <FavoritesContext.Provider value={{favorites, toggleFavorite}}>

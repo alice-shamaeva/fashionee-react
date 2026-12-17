@@ -1,11 +1,12 @@
-import Sidebar from './components/Sidebar/Sidebar.jsx';
-import CatalogToolbar from './components/CatalogToolbar/CatalogToolbar.jsx';
-import ProductList from './components/ProductList/ProductList.jsx';
+import Sidebar from "./components/Sidebar/Sidebar.jsx";
+import CatalogToolbar from "./components/CatalogToolbar/CatalogToolbar.jsx";
+import ProductList from "./components/ProductList/ProductList.jsx";
 import Pagination from "./components/Pagination/Pagination.jsx";
 import "./Showcase.css"
 import productsData from "../../data/products.json"
-import {useEffect, useState} from "react";
+import { useState } from "react";
 import FiltersContext from "./FiltersContext.jsx";
+import useDebounce from "../../hooks/useDebounce.jsx";
 
 const productsList = productsData.products;
 const availableColors = [...new Set(productsList.map((product) => product.color))];
@@ -29,17 +30,7 @@ function Showcase() {
         colors: [],
     });
     const [sortOrder, setSortOrder] = useState("RELEVANCE");
-    const [debouncedSearchQuery, setDebouncedSearchQuery] = useState("");
-
-    useEffect(() => {
-        const timer = setTimeout(() => {
-            setDebouncedSearchQuery(searchQuery);
-            setPage(1);
-        }, 500)
-        return () => {
-            clearTimeout(timer);
-        };
-    }, [searchQuery]);
+    const debouncedSearchQuery = useDebounce(searchQuery, 500);
 
     const filteredProducts = productsList.filter((product) => {
         const matchesSearch = product.name.toLowerCase().includes(debouncedSearchQuery.toLowerCase());
@@ -72,6 +63,7 @@ function Showcase() {
 
     const handleSearchChange = (value) => {
         setSearchQuery(value);
+        setPage(1);
     };
 
     const handleMinPriceChange = (value) => {
