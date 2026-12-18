@@ -15,7 +15,7 @@ function PromoCode({ applyPromoCode }) {
             </div>
             <div className="promo-code">
                 <input type="text" name="promo-code" className="input" placeholder="Enter promo code" value={promoCode} onChange={(event) => setPromoCode(event.target.value)}/>
-                <Button onClick={() => applyPromoCode(promoCode)}>
+                <Button variant="promo" onClick={() => applyPromoCode(promoCode)}>
                     <img src={buttonArrow} alt="Apply promo code"/>
                 </Button>
             </div>

@@ -1,0 +1,120 @@
+@use "./variables" as vars;
+
+* {
+    font-family: vars.$font-main;
+}
+
+body {
+    margin: 0 20px;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 50px auto 0 auto;
+    width: 100%;
+}
+
+.input {
+    border: none;
+    border-bottom: 1px solid rgba(vars.$color-text, 0.2);
+    width: 100%;
+    color: rgba(vars.$color-text, 0.5);
+    outline: none;
+    padding: 0 0 15px 0;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 24px;
+}
+
+.price {
+    display: flex;
+    gap: 15px;
+
+    .current-price {
+        font-family: vars.$font-heading;
+        font-size: 20px;
+        font-weight: 400;
+        line-height: 20px;
+    }
+
+    .old-price {
+        font-size: 16px;
+        font-weight: 300;
+        line-height: 16px;
+        font-family: vars.$font-heading;
+        text-decoration: line-through;
+        color: vars.$color-text;
+    }
+}
+
+.custom-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+
+    .item {
+        color: vars.$color-text;
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        cursor: pointer;
+        font-size: 16px;
+        font-weight: 400;
+        line-height: 27px;
+
+        &::before {
+            content: '';
+            display: block;
+            width: 5px;
+            height: 5px;
+            background-image: url("../assets/square.svg");
+        }
+
+        &.active {
+            color: vars.$color-accent;
+
+            &::before {
+                width: 25px;
+                height: 3px;
+                background-image: url("../assets/category-row.svg");
+            }
+        }
+    }
+}
+
+.find-us {
+    .find-us-text {
+        margin: 0 0 20px 0;
+        font-weight: 500;
+        font-size: 16px;
+        line-height: 170%;
+        color: rgba(0, 0, 0, 1);
+    }
+
+    .find-us-links {
+        display: flex;
+        gap: 15px;
+        align-items: center;
+        font-weight: 600;
+        font-size: 12px;
+        line-height: 100%;
+        color: vars.$color-text;
+
+        .find-us-link {
+            a {
+                text-decoration: none;
+                font-size: 12px;
+                font-weight: 600;
+                line-height: 14px;
+                color: vars.$color-text;
+            }
+        }
+
+        .line {
+            border-bottom: 1px solid vars.$color-text;
+            height: 1px;
+            width: 10px;
+        }
+    }
+}

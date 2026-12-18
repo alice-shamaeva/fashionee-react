@@ -180,10 +180,6 @@
     color: rgba(68, 68, 68, 1);
 }
 
-.cart .order-wrapper .order .button-wrapper {
-    max-width: unset;
-}
-
 .cart .promo-code-wrapper {
     max-width: 375px;
     width: 100%;
@@ -217,12 +213,4 @@
     display: flex;
     align-items: center;
     gap: 30px;
-}
-
-.cart .promo-code-wrapper .promo-code .button-wrapper {
-    max-width: 54px;
-}
-
-.cart .promo-code-wrapper .promo-code .button-wrapper .button {
-    padding: 17px 15px;
 }

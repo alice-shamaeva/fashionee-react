@@ -24,7 +24,7 @@ function OrderSummary({ orderPrice, delivery, totalPrice, isPromoApplied, handle
                     <div className="price">${totalPrice.toFixed(2)}</div>
                 </div>
             </div>
-            <Button onClick={handleCheckout}>Checkout</Button>
+            <Button variant="checkout" onClick={handleCheckout}>Checkout</Button>
         </div>
     );
 }

@@ -3,7 +3,7 @@ import ContentBlock from "./components/ContentBlock/ContentBlock.jsx";
 import Footer from "./components/Footer/Footer";
 import Showcase from "./pages/Showcase/Showcase.jsx";
 import Cart from "./pages/Cart/Cart";
-import {useState} from "react";
+import { useState } from "react";
 
 function App() {
     const [currentPage, setCurrentPage] = useState('shop');

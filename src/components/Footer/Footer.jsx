@@ -4,18 +4,18 @@ import visa from '../../assets/visa.svg';
 import paypal from '../../assets/paypal.svg';
 import payoneer from '../../assets/payoneer.svg';
 import mastercard from '../../assets/mastercard.svg';
-import "./Footer.css";
+import styles from './Footer.module.scss';
 
 function Footer() {
     return (
-        <footer className="footer">
+        <footer className={styles.footer}>
             <div className="container">
-                <div className="footer-info">
-                    <div className="column column-1">
-                        <div className="logo">
+                <div className={styles.footerInfo}>
+                    <div className={`${styles.column} ${styles.column1}`}>
+                        <div className={styles.logo}>
                             <img src={logo} alt="Fashionee Logo"/>
                         </div>
-                        <div className="about-us">
+                        <div className={styles.aboutUs}>
                             Cillum eu id enim aliquip aute ullamco anim. Culpa deserunt nostrud excepteur voluptate.
                         </div>
                         <div className="find-us">
@@ -39,50 +39,50 @@ function Footer() {
                             </div>
                         </div>
                     </div>
-                    <div className="column column-2">
-                        <div className="title">About</div>
-                        <ul className="custom-list">
-                            <li className="item"><a href="">About us</a></li>
-                            <li className="item"><a href="">Collections</a></li>
-                            <li className="item"><a href="">Shop</a></li>
-                            <li className="item"><a href="">Blog</a></li>
-                            <li className="item"><a href="">Contact us</a></li>
+                    <div className={`${styles.column} ${styles.column2}`}>
+                        <div className={styles.title}>About</div>
+                        <ul className={`custom-list ${styles.customList}`}>
+                            <li className={`item ${styles.item}`}><a href="">About us</a></li>
+                            <li className={`item ${styles.item}`}><a href="">Collections</a></li>
+                            <li className={`item ${styles.item}`}><a href="">Shop</a></li>
+                            <li className={`item ${styles.item}`}><a href="">Blog</a></li>
+                            <li className={`item ${styles.item}`}><a href="">Contact us</a></li>
                         </ul>
                     </div>
-                    <div className="column column-3">
-                        <div className="title">Useful links</div>
-                        <ul className="custom-list">
-                            <li className="item"><a href="">Privacy Policy</a></li>
-                            <li className="item"><a href="">Terms of use</a></li>
-                            <li className="item"><a href="">Support</a></li>
-                            <li className="item"><a href="">Shipping details</a></li>
-                            <li className="item"><a href="">FAQs</a></li>
+                    <div className={`${styles.column} ${styles.column3}`}>
+                        <div className={styles.title}>Useful links</div>
+                        <ul className={`custom-list ${styles.customList}`}>
+                            <li className={`item ${styles.item}`}><a href="">Privacy Policy</a></li>
+                            <li className={`item ${styles.item}`}><a href="">Terms of use</a></li>
+                            <li className={`item ${styles.item}`}><a href="">Support</a></li>
+                            <li className={`item ${styles.item}`}><a href="">Shipping details</a></li>
+                            <li className={`item ${styles.item}`}><a href="">FAQs</a></li>
                         </ul>
                     </div>
-                    <div className="column column-4">
-                        <div className="title">Newsletter</div>
-                        <div className="newsletter-text">
+                    <div className={`${styles.column} ${styles.column4}`}>
+                        <div className={styles.title}>Newsletter</div>
+                        <div className={styles.newsletterText}>
                             Subscribe to be the first to hear about deals, offers and upcoming collections.
                         </div>
-                        <div className="newsletter-form">
+                        <div className={styles.newsletterForm}>
                             <form action="">
                                 <label>
                                     <input type="text" placeholder="Enter your email" className="input"/>
-                                    <img src={send} alt="send icon" className="send-icon"/>
+                                    <img src={send} alt="send icon" className={styles.sendIcon}/>
                                 </label>
                             </form>
                         </div>
                     </div>
                 </div>
-                <div className="copyright">
+                <div className={styles.copyright}>
                     <div>
                         © All right reserved. Fashionee 2020
                     </div>
-                    <div className="payment-methods-container">
+                    <div className={styles.paymentMethodsContainer}>
                         <div>
                             Payment methods:
                         </div>
-                        <div className="payment-methods">
+                        <div className={styles.paymentMethods}>
                             <div className="payment-method">
                                 <img src={visa} alt="Visa Card Icon"/>
                             </div>

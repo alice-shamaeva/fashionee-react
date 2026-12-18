@@ -1,23 +1,21 @@
-import "./ContentBlock.css";
-import "../../styles/reset.css";
-import "../../styles/commons.css";
+import styles from './ContentBlock.module.scss';
 
 function ContentBlock({ title, breadcrumbs, onPageChange }) {
     return (
-      <div className="page-banner">
-          <div className="page-banner-info">
+      <div className={styles.pageBanner}>
+          <div className={styles.pageBannerInfo}>
               <h1>{title}</h1>
 
-              <div className="navigation">
+              <div className={styles.navigation}>
                   {breadcrumbs.map((item) => (
-                      <span key={item} className={title === item ? "nav-item active" : "nav-item"} onClick={() => onPageChange(item.toLowerCase())}>
+                      <span key={item} className={title === item ? `${styles.navItem} ${styles.active || ''}` : styles.navItem} onClick={() => onPageChange(item.toLowerCase())}>
                           {item}
                       </span>
                   ))}
               </div>
           </div>
 
-          <div className="page-banner-image"></div>
+          <div className={styles.pageBannerImage}></div>
       </div>
     );
 }
