@@ -1,0 +1,9 @@
+@use "./variables" as vars;
+
+@mixin heading($size) {
+  font-family: vars.$font-heading;
+  font-weight: 400;
+  font-size: $size;
+  line-height: 120%;
+  color: #000;
+}

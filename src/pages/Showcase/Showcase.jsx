@@ -2,11 +2,11 @@ import Sidebar from "./components/Sidebar/Sidebar.jsx";
 import CatalogToolbar from "./components/CatalogToolbar/CatalogToolbar.jsx";
 import ProductList from "./components/ProductList/ProductList.jsx";
 import Pagination from "./components/Pagination/Pagination.jsx";
-import "./Showcase.css"
 import productsData from "../../data/products.json"
 import { useState } from "react";
 import FiltersContext from "./FiltersContext.jsx";
 import useDebounce from "../../hooks/useDebounce.jsx";
+import styles from "./Showcase.module.scss";
 
 const productsList = productsData.products;
 const availableColors = [...new Set(productsList.map((product) => product.color))];
@@ -106,7 +106,7 @@ function Showcase() {
 
     return (
         <div className="container">
-            <div className="shop">
+            <div className={styles.shop}>
                 <FiltersContext.Provider value={{
                     availableCategories,
                     selectedCategory,
@@ -127,7 +127,7 @@ function Showcase() {
 
                 </FiltersContext.Provider>
 
-                <div className="products-wrapper">
+                <div className={styles.productsWrapper}>
                     <CatalogToolbar count={productsCount} sortOrderChange={handleSortOrder} sortOrder={sortOrder}/>
                     <ProductList products={currentProducts} />
                     {pagesCount > 1 && (

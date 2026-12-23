@@ -1,10 +1,10 @@
-import "./Cart.css";
 import OrderSummary from "./components/OrderSummary/OrderSummary.jsx";
 import PromoCode from "./components/PromoCode/PromoCode.jsx";
 import CartList from "./components/CartList/CartList.jsx";
 import productsData from "../../data/products.json"
 import { useContext, useState } from "react";
 import CartContext from "../../context/CartContext.jsx";
+import styles from './Cart.module.scss';
 
 function Cart() {
     const productsList = productsData.products;
@@ -20,7 +20,7 @@ function Cart() {
 
     const orderPrice = cartProducts.reduce((acc, current) => acc + (current.price * current.quantity), 0);
     const discount = isPromoApplied ? (orderPrice * 0.1) : 0;
-    const delivery = 15;
+    const delivery = cartProducts.length > 0 ? 15 : 0;
     const totalPrice = orderPrice - discount + delivery;
 
     const handleCheckout = () => {
@@ -37,8 +37,8 @@ function Cart() {
 
     return (
         <div className="container">
-            <div className="cart">
-                <div className="order-wrapper">
+            <div className={styles.cart}>
+                <div className={styles.orderWrapper}>
                     <CartList products={cartProducts} />
                     <OrderSummary orderPrice={orderPrice} delivery={delivery} totalPrice={totalPrice} isPromoApplied={isPromoApplied} handleCheckout={handleCheckout} />
                     <PromoCode applyPromoCode={applyPromoCode} />

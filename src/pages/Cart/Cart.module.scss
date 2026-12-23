@@ -1,0 +1,207 @@
+@use "../../styles/variables" as vars;
+@use "../../styles/mixins" as mixins;
+
+.cart {
+    display: flex;
+    flex-direction: column;
+    gap: 60px;
+    margin-bottom: 250px;
+
+    .orderWrapper {
+        display: flex;
+        justify-content: space-between;
+        gap: 60px;
+        align-items: flex-start;
+        flex-wrap: wrap;
+
+        .productList {
+            max-width: 720px;
+            width: 100%;
+            display: flex;
+            gap: 50px;
+            flex-direction: column;
+            border-bottom: 2px solid rgba(0, 0, 0, 1);
+            padding-bottom: 10px;
+
+            .product {
+                display: flex;
+                position: relative;
+                gap: 30px;
+                align-items: center;
+                padding-bottom: 30px;
+                border-bottom: 1px solid rgba(vars.$color-text, 0.1);
+
+                .photo {
+                    max-width: 130px;
+                    width: 100%;
+                    height: 140px;
+                    background: rgba(241, 242, 243, 1);
+
+                    & > img {
+                        display: block;
+                        width: 100%;
+                        height: 100%;
+                        object-fit: contain;
+                    }
+                }
+
+                .productInfo {
+                    display: flex;
+                    flex-direction: column;
+                    gap: 25px;
+                    width: 100%;
+
+                    .title {
+                        @include mixins.heading(20px);
+                    }
+
+                    .priceWrapper {
+                        display: flex;
+                        justify-content: space-between;
+                        gap: 15px;
+                        align-items: center;
+
+                        .priceAndQuantity {
+                            display: flex;
+                            align-items: center;
+                            gap: 48px;
+
+                            .quantity {
+                                background: rgba(248, 248, 251, 1);
+                                display: flex;
+                                gap: 20px;
+                                padding: 14px 20px;
+
+                                .count {
+                                    font-weight: 400;
+                                    font-size: 23px;
+                                    line-height: 100%;
+                                    color: rgba(0, 0, 0, 1);
+                                }
+
+                                .countButton {
+                                    cursor: pointer;
+                                    color: rgba(153, 153, 153, 1);
+                                    font-weight: 500;
+                                    font-size: 23px;
+                                    line-height: 100%;
+                                }
+                            }
+                        }
+
+                        .totalPrice {
+                            font-weight: 400;
+                            font-size: 20px;
+                            line-height: 100%;
+                            color: rgba(0, 0, 0, 1);
+                        }
+                    }
+
+                    .close {
+                        position: absolute;
+                        top: 0;
+                        right: 0;
+                        padding: 3px 7px;
+                        border: 1px solid rgba(vars.$color-text, 0.1);
+                        color: rgba(vars.$color-text, 0.1);
+                        cursor: pointer;
+                    }
+                }
+            }
+        }
+
+        .order {
+            max-width: 360px;
+            width: 100%;
+            padding: 40px;
+            border: 1px solid rgba(vars.$color-text, 0.1);
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+
+            .title {
+                @include mixins.heading(32px);
+            }
+
+            .orderPriceWrapper {
+                display: flex;
+                flex-direction: column;
+                gap: 20px;
+
+                .priceRow {
+                    display: flex;
+                    justify-content: space-between;
+                    gap: 15px;
+                    padding-bottom: 15px;
+                    border-bottom: 1px solid rgba(vars.$color-text, 0.1);
+
+                    font-weight: 400;
+                    font-size: 16px;
+                    line-height: 170%;
+                    color: vars.$color-text;
+
+                    &.delimiter {
+                        border-bottom: 2px solid rgba(0, 0, 0, 1);
+                    }
+
+                    &.total {
+                        border-bottom: none;
+                        color: rgba(0, 0, 0, 1);
+                        font-size: 20px;
+
+                        .price {
+                            color: rgba(0, 0, 0, 1);
+                            font-size: 25px;
+                            line-height: 100%;
+                        }
+                    }
+
+                    .name {
+                        .additional {
+                            font-size: 14px;
+                            line-height: 170%;
+                        }
+                    }
+
+                    .price {
+                        font-weight: 400;
+                        font-size: 20px;
+                        line-height: 100%;
+                        color: vars.$color-text;
+                    }
+                }
+            }
+        }
+    }
+
+    .promoCodeWrapper {
+        max-width: 375px;
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        gap: 40px;
+
+        .info {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+
+            .title {
+                @include mixins.heading(32px);
+            }
+
+            .description {
+                font-weight: 400;
+                font-size: 16px;
+                line-height: 170%;
+                color: vars.$color-text;
+            }
+        }
+
+        .promoCode {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+        }
+    }
+}

@@ -1,6 +1,8 @@
+import styles from "../../Showcase.module.scss";
+
 function Sort({ sortOrder, sortOrderChange }) {
     return (
-        <div className="sort">
+        <div className={styles.sort}>
             <select className="input" onChange={(event) => sortOrderChange(event.target.value)} value={sortOrder}>
                 <option value="RELEVANCE">Relevance</option>
                 <option value="PRICE_ASC">Price: Low to High</option>

@@ -36,25 +36,4 @@
     &.checkout {
         max-width: unset;
     }
-
-    &.newsletter {
-        .button {
-            padding: 17px 30px;
-            max-width: 140px;
-        }
-
-        @media (max-width: 900px) {
-            max-width: 140px;
-        }
-
-        @media (max-width: 425px) {
-            .button {
-                padding: 13px 25px;
-            }
-
-            .verticalLine {
-                height: 42px;
-            }
-        }
-    }
 }

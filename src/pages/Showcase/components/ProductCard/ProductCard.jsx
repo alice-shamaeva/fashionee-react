@@ -3,6 +3,7 @@ import heartActive from "../../../../assets/heart-active.svg";
 import { useContext } from "react";
 import FavoritesContext from "../../../../context/FavoritesContext.jsx";
 import CartContext from "../../../../context/CartContext.jsx";
+import styles from "../../Showcase.module.scss";
 
 function ProductCard({ product }) {
     const { favorites, toggleFavorite } = useContext(FavoritesContext);
@@ -11,25 +12,25 @@ function ProductCard({ product }) {
     const quantity = cart.find(item => item.id === product.id)?.quantity ?? 0;
 
     return (
-        <div className="product">
-            <div className="photo">
+        <div className={styles.product}>
+            <div className={styles.photo}>
                 <img src={product.image} alt={product.name} />
-                <div className="top-bar">
-                    <div className="labels">
-                        {product.isSale && <div className="label sale">
+                <div className={styles.topBar}>
+                    <div className={styles.labels}>
+                        {product.isSale && <div className={`${styles.label}`}>
                             Sale
                         </div>}
-                        {product.isNew && <div className="label new">
+                        {product.isNew && <div className={`${styles.label} ${styles.new}`}>
                             New
                         </div>}
                     </div>
-                    <div className="favorites" onClick={() => toggleFavorite(product.id)}>
+                    <div className={styles.favorites} onClick={() => toggleFavorite(product.id)}>
                         <img src={isFavorite ? heartActive : heart} alt="Heart Icon"/>
                     </div>
                 </div>
             </div>
-            <div className="info">
-                <div className="name">
+            <div className={styles.info}>
+                <div className={styles.name}>
                     {product.name}
                 </div>
                 <div className="price">
@@ -38,14 +39,14 @@ function ProductCard({ product }) {
                 </div>
             </div>
             {quantity === 0 ? (
-                <button className="buy-button" type="button" onClick={() => addToCart(product.id)}>
+                <button className={styles.buyButton} type="button" onClick={() => addToCart(product.id)}>
                     Buy
                 </button>
                 ) : (
-                <div className="quantity-regulator">
-                    <button className="count-button" type="button" onClick={() => decreaseQuantity(product.id)}>-</button>
+                <div className={styles.quantityRegulator}>
+                    <button className={styles.countButton} type="button" onClick={() => decreaseQuantity(product.id)}>-</button>
                     {quantity}
-                    <button className="count-button" type="button" onClick={() => addToCart(product.id)}>+</button>
+                    <button className={styles.countButton} type="button" onClick={() => addToCart(product.id)}>+</button>
                 </div>
             )}
         </div>

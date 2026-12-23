@@ -1,5 +1,6 @@
 import leftPaginArrow from"../../../../assets/left-pagin-arrow.svg";
 import rightPaginArrow from"../../../../assets/right-pagin-arrow.svg";
+import styles from "../../Showcase.module.scss";
 
 function Pagination({ setPage, pagesCount, currentPage }) {
     const pagesArr = [];
@@ -20,18 +21,18 @@ function Pagination({ setPage, pagesCount, currentPage }) {
     }
 
     return (
-        <div className="pagination">
-            <div className={currentPage === 1 ? "button left disabled" : "button left"} onClick={handlePrevPage}>
+        <div className={styles.pagination}>
+            <div className={currentPage === 1 ? `${styles.button} ${styles.disabled}` : `${styles.button}`} onClick={handlePrevPage}>
                 <img src={leftPaginArrow} alt="Left Pagination Arrow"/>
             </div>
-            <div className="pages">
+            <div className={styles.pages}>
                 {pagesArr.map((page) => {
                     return (
-                        <div className={page === currentPage ? "page active" : "page"} onClick={() => setPage(page)} key={page}>{page}</div>
+                        <div className={page === currentPage ? `${styles.page} ${styles.active}` : `${styles.page}`} onClick={() => setPage(page)} key={page}>{page}</div>
                     )
                 })}
             </div>
-            <div className={currentPage === pagesCount ? "button right disabled" : "button right"} onClick={handleNextPage}>
+            <div className={currentPage === pagesCount ? `${styles.button} ${styles.disabled}` : `${styles.button}`} onClick={handleNextPage}>
                 <img src={rightPaginArrow} alt="Right Pagination Arrow"/>
             </div>
         </div>

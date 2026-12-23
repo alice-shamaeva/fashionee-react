@@ -1,20 +1,21 @@
 import { useContext } from "react";
 import FiltersContext from "../../../FiltersContext.jsx";
+import styles from "../../../Showcase.module.scss";
 
 function Colors() {
     const { availableColors, selectedColors, selectedColorsChange } = useContext(FiltersContext);
 
     return (
-        <div className="sidebar-item">
-            <div className="sidebar-title">Colors</div>
-            <div className="sidebar-content">
-                <div className="colors">
+        <div className={styles.sidebarItem}>
+            <div className={styles.sidebarTitle}>Colors</div>
+            <div className={styles.sidebarContent}>
+                <div className={styles.colors}>
                     {availableColors.map((color) => {
                         return (
-                            <div className="color" key={color}>
-                                <input type="checkbox" className="color-checkbox" id={color} name={color}
+                            <div key={color}>
+                                <input type="checkbox" className={styles.colorCheckbox} id={color} name={color}
                                        value={color} checked={selectedColors.includes(color)} onChange={() => selectedColorsChange(color)} />
-                                <label htmlFor={color} className="color-name">{color}</label>
+                                <label htmlFor={color} className={styles.colorName}>{color}</label>
                             </div>
                         )
                     })}
